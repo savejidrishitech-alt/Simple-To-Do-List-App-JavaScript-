@@ -1,0 +1,452 @@
+/* ---------------------------------------------
+      RESET & GLOBAL — fresh, high‑quality base
+    --------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #f0f4fa 0%, #e6ecf5 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    transition: background 0.2s ease;
+}
+
+/* main card — soft neumorphism / clean layer */
+.todo-card {
+    max-width: 680px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 2.5rem;
+    padding: 2.4rem 2rem;
+    box-shadow:
+        0 25px 45px -12px rgba(0, 20, 40, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s;
+}
+
+/* title with subtle fifo wink */
+h1.fifo {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1a2639;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-left: 6px solid #3b71ca;
+    padding-left: 1.2rem;
+    line-height: 1.2;
+    text-shadow: 0 2px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* fifo small tag (purely decorative) */
+h1.fifo::after {
+    content: "✨";
+    font-size: 2rem;
+    font-weight: 300;
+    margin-left: 0.4rem;
+    opacity: 0.7;
+}
+
+/* input row — flexible, clean */
+.input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+    align-items: center;
+}
+
+#todo-input {
+    flex: 1 1 250px;
+    padding: 1rem 1.4rem;
+    border: none;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-weight: 450;
+    color: #1e293b;
+    box-shadow:
+        inset 4px 4px 10px #b5c0d0,
+        inset -4px -4px 10px #ffffff,
+        0 4px 8px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+#todo-input:focus {
+    outline: none;
+    box-shadow:
+        inset 2px 2px 5px #b5c0d0,
+        inset -3px -3px 8px #ffffff,
+        0 8px 16px rgba(59, 113, 202, 0.15);
+    background: white;
+}
+
+#todo-input::placeholder {
+    color: #6f7b91;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+#add-btn {
+    background: #3b71ca;
+    border: none;
+    padding: 1rem 2.2rem;
+    border-radius: 60px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow:
+        0 12px 20px -10px #2b4f8e,
+        0 3px 8px rgba(0, 0, 0, 0.1);
+    transition: 0.15s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+}
+
+#add-btn:hover {
+    background: #2b5cb0;
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 0 22px 28px -12px #1f3f77;
+}
+
+#add-btn:active {
+    transform: scale(0.98) translateY(2px);
+    box-shadow: 0 8px 15px -6px #1f3f77;
+}
+
+/* todo list — ultra clean spacing */
+#todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+/* individual to-do items */
+#todo-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    padding: 0.8rem 1.4rem;
+    border-radius: 50px;
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.03),
+        0 0 0 1px rgba(255, 255, 255, 0.7);
+    transition: all 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+#todo-list li:hover {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 12px 22px -10px rgba(59, 113, 202, 0.2),
+        0 0 0 1px #ffffff;
+}
+
+/* checkbox — custom style */
+#todo-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 2px solid #b9c4d4;
+    background: white;
+    cursor: pointer;
+    transition: 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 3px #cbd5e1;
+    flex-shrink: 0;
+}
+
+#todo-list input[type="checkbox"]:checked {
+    background: #3b71ca;
+    border-color: #3b71ca;
+    box-shadow: 0 6px 12px -8px #1e3a8a;
+    position: relative;
+}
+
+#todo-list input[type="checkbox"]:checked::after {
+    content: "✔";
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin-top: -2px;
+}
+
+/* text span */
+#todo-list span {
+    flex: 1 1 200px;
+    font-size: 1.2rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.8rem;
+    color: #1e293b;
+    font-weight: 500;
+    word-break: break-word;
+    transition: color 0.15s;
+    cursor: default;
+}
+
+/* line‑through on completed (dynamically applied via js, but style backup) */
+#todo-list span.line-through,
+#todo-list li:has(input[type="checkbox"]:checked) span {
+    text-decoration: line-through;
+    color: #6b7a93;
+    opacity: 0.8;
+}
+
+/* delete button */
+#todo-list button {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #b91c1c;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: 0.15s;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    flex-shrink: 0;
+}
+
+#todo-list button:hover {
+    background: #ef4444;
+    color: white;
+    border-color: #ef4444;
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px -8px #b91c1c;
+}
+
+#todo-list button:active {
+    transform: scale(0.97);
+}
+
+/* empty state message (optional) */
+#todo-list:empty::before {
+    content: "✏️  add a task – list is empty";
+    display: block;
+    text-align: center;
+    color: #7a879f;
+    font-size: 1.1rem;
+    padding: 2.2rem 1rem;
+    background: rgba(255, 255, 240, 0.3);
+    border-radius: 60px;
+    border: 1px dashed #cbd5e1;
+    backdrop-filter: blur(2px);
+}
+
+/* media queries — fine‑tuned responsiveness */
+@media (max-width: 550px) {
+    .todo-card {
+        padding: 1.8rem 1.2rem;
+        border-radius: 2rem;
+    }
+
+    h1.fifo {
+        font-size: 2rem;
+        padding-left: 0.8rem;
+        border-left-width: 4px;
+    }
+
+    #add-btn {
+        padding: 0.9rem 1.6rem;
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    #todo-input {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.9rem;
+    }
+
+    #todo-list li {
+        padding: 0.7rem 1rem;
+        border-radius: 40px;
+        gap: 0.5rem;
+    }
+
+    #todo-list span {
+        font-size: 1.1rem;
+        padding: 0.2rem 0.2rem 0.2rem 0.5rem;
+        flex-basis: 140px;
+    }
+
+    #todo-list button {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    h1.fifo::after {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .todo-card {
+        padding: 1.5rem 1rem;
+    }
+
+    #todo-list li {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    #todo-list span {
+        order: 1;
+        flex-basis: 100%;
+        padding-left: 2rem;
+        margin-bottom: 0.25rem;
+    }
+
+    #todo-list input[type="checkbox"] {
+        order: 0;
+    }
+
+    #todo-list button {
+        order: 2;
+        margin-left: auto;
+    }
+}
+
+/* optional landscape touch */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 0.8rem;
+    }
+    .todo-card {
+        padding: 1.2rem 1.5rem;
+    }
+}
+
+/* dark mode support — subtle shift (respects system pref) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(145deg, #1a2538, #131e2f);
+    }
+
+    .todo-card {
+        background: rgba(30, 41, 59, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 25px 40px -16px #0f172a;
+    }
+
+    h1.fifo {
+        color: #e8edf5;
+        text-shadow: 0 2px 3px #0f172a;
+        border-left-color: #6794e0;
+    }
+
+    #todo-input {
+        background: rgba(15, 23, 42, 0.7);
+        color: #f1f5f9;
+        box-shadow:
+            inset 4px 4px 8px #0b101a,
+            inset -4px -4px 8px #253040;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #todo-input::placeholder {
+        color: #9aa8bf;
+    }
+
+    #todo-list li {
+        background: rgba(30, 41, 59, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #todo-list li:hover {
+        background: rgba(45, 55, 75, 0.8);
+    }
+
+    #todo-list span {
+        color: #e1e9f5;
+    }
+
+    #todo-list span.line-through,
+    #todo-list li:has(input[type="checkbox"]:checked) span {
+        color: #9aaec9;
+    }
+
+    #todo-list button {
+        background: rgba(239, 68, 68, 0.15);
+        border-color: rgba(255, 120, 120, 0.3);
+        color: #fca5a5;
+    }
+
+    #todo-list button:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+    #todo-list:empty::before {
+        color: #a0b3d9;
+        background: rgba(30, 41, 59, 0.4);
+        border-color: #2d3a52;
+    }
+}
+
+/* extra smoothness for interactive elements */
+button,
+input,
+li {
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* accessibility focus outline */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #3b71ca;
+    outline-offset: 3px;
+}
+
+/* small deco – spacing */
+footer {
+    margin-top: 1.8rem;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    color: #3f4d67;
+}

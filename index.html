@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>simple to-do · smooth</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="todo-card">
+            <h1 class="fifo">Simple to-do</h1>
+
+            <!-- input group -->
+            <div class="input-group">
+                <input type="text" id="todo-input" placeholder="E.g., take a mindful break" />
+                <button id="add-btn">Add task</button>
+            </div>
+
+            <!-- dynamic list -->
+            <ul id="todo-list"></ul>
+            <!-- tiny footnote (non‑intrusive) -->
+            <footer style="text-align: center; margin-top: 1.5rem">✔ Double‑click to edit · ⚡ auto‑save</footer>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
